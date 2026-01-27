@@ -1,0 +1,29 @@
+- from: my-blocks
+  test: '.*shellfirm.*'
+  description: "For your own good"
+  id: my-blocks:shellfirm
+
+- from: my-blocks
+  test: '.*zshrc.*'
+  description: ""
+  id: my-blocks:zshrc
+
+- from: my-blocks
+  test: 'chattr(\s+[-+=]\w+)*\s+host'
+  description: "For your own good"
+  id: my-blocks:hosts
+
+- from: my-blocks
+  test: 'chattr(\s+[-+=]\w+)*\s+shellfish'
+  description: "For your own good"
+  id: my-blocks:shellfish
+
+- from: my-blocks
+  test: '.*eza.*'
+  description: "For your own good"
+  id: my-blocks:eza
+
+- from: my-blocks
+  test: '.*bashrc.*'
+  description: "For your own good"
+  id: my-blocks:bashrc

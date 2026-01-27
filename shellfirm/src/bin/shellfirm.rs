@@ -9,8 +9,7 @@ const DEFAULT_ERR_EXIT_CODE: i32 = 1;
 
 fn main() {
     let app = cmd::default::command()
-        .subcommand(cmd::command::command())
-        .subcommand(cmd::config::command());
+        .subcommand(cmd::command::command());
 
     let matches = app.clone().get_matches();
 
@@ -26,13 +25,6 @@ fn main() {
         Err(err) => {
             eprintln!("Loading config error: {err}");
             exit(1)
-        }
-    };
-
-    if let Some((command_name, subcommand_matches)) = matches.subcommand() {
-        if command_name == "config" && subcommand_matches.subcommand_name() == Some("reset") {
-            let c = cmd::config::run_reset(&config, None);
-            shellfirm_exit(Ok(c));
         }
     };
 
@@ -61,9 +53,6 @@ fn main() {
         |tup| match tup {
             ("pre-command", subcommand_matches) => {
                 cmd::command::run(subcommand_matches, &settings, &checks)
-            }
-            ("config", subcommand_matches) => {
-                cmd::config::run(subcommand_matches, &config, &settings)
             }
             _ => unreachable!(),
         },
